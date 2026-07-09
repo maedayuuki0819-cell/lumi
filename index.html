@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Luminote｜ルミノート</title>
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 共通グラデーション定義 -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="gFeather" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f3aebc"/><stop offset="1" stop-color="#e0798f"/>
+    </linearGradient>
+    <linearGradient id="gHeart" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ef8ba3"/><stop offset="1" stop-color="#d45f7c"/>
+    </linearGradient>
+    <linearGradient id="gLogo" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#f6bcc8"/><stop offset="1" stop-color="#ef9dae"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<!-- ===== ログイン画面 ===== -->
+<div id="view-auth" class="view">
+  <div class="auth-wrap">
+    <div class="brand">
+      <div class="brand-mark" style="border:none;background:none;box-shadow:none;width:130px;height:134px">
+        <img src="logo.png" alt="Luminote" style="width:130px;height:auto">
+      </div>
+      <h1 class="brand-name">Luminote</h1>
+      <div class="brand-kana">ル ミ ノ ー ト</div>
+      <div class="brand-line"><span></span><span class="brand-star">✦</span><span></span></div>
+      <p class="brand-tagline">あなたらしい言葉で、毎日続ける。</p>
+    </div>
+
+    <div class="auth-card">
+      <div id="auth-error" class="error-msg hidden"></div>
+      <div class="input-wrap">
+        <span class="input-icon">
+          <svg viewBox="0 0 24 24" fill="none"><rect x="2.5" y="5" width="19" height="14" rx="3" stroke="#e0798f" stroke-width="1.6"/><path d="m3.5 7 8.5 6 8.5-6" stroke="#e0798f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <input type="email" id="auth-email" placeholder="メールアドレス" autocomplete="email">
+      </div>
+      <div class="input-wrap">
+        <span class="input-icon">
+          <svg viewBox="0 0 24 24" fill="none"><rect x="4.5" y="10" width="15" height="10.5" rx="3" stroke="#8a6a5a" stroke-width="1.6"/><path d="M8 10V7.5a4 4 0 018 0V10" stroke="#8a6a5a" stroke-width="1.6"/><circle cx="12" cy="15.2" r="1.5" fill="#8a6a5a"/></svg>
+        </span>
+        <input type="password" id="auth-password" placeholder="パスワード（6文字以上）" autocomplete="current-password">
+        <button type="button" id="btn-eye" class="eye-btn">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z" stroke="#8a6a5a" stroke-width="1.5"/><circle cx="12" cy="12" r="2.6" stroke="#8a6a5a" stroke-width="1.5"/></svg>
+        </button>
+      </div>
+      <button id="btn-login" class="btn-primary">ログイン</button>
+      <button id="btn-signup" class="btn-outline">新規登録</button>
+      <button id="link-forgot" class="text-link">パスワードをお忘れの方はこちら</button>
+    </div>
+
+    <div class="first-card">
+      <span class="first-icon">
+        <svg viewBox="0 0 24 24" width="30" height="30"><path d="M12 3l1.8 5.4L19 10l-5.2 1.6L12 17l-1.8-5.4L5 10l5.2-1.6z" fill="url(#gHeart)"/><path d="M18.5 15.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z" fill="#cfa96b"/></svg>
+      </span>
+      <div style="flex:1">
+        <div class="first-title">はじめての方へ</div>
+        <div class="first-desc">新規登録で、あなただけの<br>キャスト日記を始めましょう。</div>
+      </div>
+      <span class="first-arrow">›</span>
+    </div>
+
+    <div class="auth-footer">
+      <button class="foot-link">利用規約</button><span>｜</span>
+      <button class="foot-link">プライバシーポリシー</button><span>｜</span>
+      <button class="foot-link">特商法表記</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ホーム ===== -->
+<div id="view-home" class="view app-view hidden">
+  <header class="top-bar">
+    <div class="top-brand">
+      <span class="top-mark" style="border:none;background:none">
+        <img src="logo.png" alt="" style="width:40px;height:auto">
+      </span>
+      <span><span class="top-name">Luminote</span><span class="top-kana">ルミノート</span></span>
+    </div>
+    <button id="btn-bell" class="bell-btn">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3a6 6 0 00-6 6v3.5L4.4 15.8c-.4.7.1 1.7.9 1.7h13.4c.8 0 1.3-1 .9-1.7L18 12.5V9a6 6 0 00-6-6z" stroke="#d45f7c" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.8 20a2.4 2.4 0 004.4 0" stroke="#d45f7c" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <i class="mini-spark">✦</i>
+    </button>
+  </header>
+
+  <div class="greeting">
+    <div class="greeting-sub">おつかれさまです、</div>
+    <div class="greeting-name"><span id="greet-name"></span>さん <span class="greet-star">✦</span></div>
+  </div>
+
+  <div class="banner"><svg width="14" height="13" viewBox="0 0 24 22" style="vertical-align:-2px;margin-right:4px"><path d="M12 20S4.8 15 3.2 10.2C2.2 7 4.1 4.2 7 4.2c2.1 0 3.6 1.3 5 3 1.4-1.7 2.9-3 5-3 2.9 0 4.8 2.8 3.8 6C19.2 15 12 20 12 20z" fill="#ec8fa3"/></svg>今日もあなたのペースで、無理なく続けていきましょう♪</div>
+
+  <div class="section-title">クイックメニュー</div>
+  <div class="home-menu">
+    <button class="menu-card" data-goto="write">
+      <span class="menu-icon"><img src="icon-write.png" alt=""></span>
+      <span class="menu-label">日記を書く</span>
+      <span class="menu-desc">出勤前・お礼・退勤後</span>
+      <i class="menu-arrow">›</i>
+    </button>
+    <button class="menu-card" data-goto="history">
+      <span class="menu-icon menu-icon-bg">
+        <svg width="40" height="40" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" fill="#fff" stroke="#e8b4be" stroke-width="0.6"/><path d="M3 8a3 3 0 013-3h12a3 3 0 013 3v2H3z" fill="#f06a7e"/><rect x="7" y="2.6" width="2" height="4.4" rx="1" fill="#b9a7a7"/><rect x="15" y="2.6" width="2" height="4.4" rx="1" fill="#b9a7a7"/><text class="cal-ic-day" x="12" y="18" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#6b5147">1</text><path d="M22.2 12.5 l0.8 2.1 2.1 0.8 -2.1 0.8 -0.8 2.1 -0.8 -2.1 -2.1 -0.8 2.1 -0.8 z" fill="#efb26a"/></svg>
+      </span>
+      <span class="menu-label">過去の日記</span>
+      <span class="menu-desc">カレンダー・名前から</span>
+      <i class="menu-arrow">›</i>
+    </button>
+    <button class="menu-card" data-goto="customers">
+      <span class="menu-icon"><img src="icon-customers.png" alt=""></span>
+      <span class="menu-label">指名管理</span>
+      <span class="menu-desc">今月の指名・お客様メモ</span>
+      <i class="menu-arrow">›</i>
+    </button>
+    <button class="menu-card" data-goto="salary">
+      <span class="menu-icon"><img src="icon-salary.png" alt=""></span>
+      <span class="menu-label">給料管理</span>
+      <span class="menu-desc">日々の記録・月の合計</span>
+      <i class="menu-arrow">›</i>
+    </button>
+  </div>
+
+  <div class="summary-band">
+    <div class="summary-band-head" style="display:flex;justify-content:space-between;align-items:center">
+      <span>✨ 今月のサマリー</span>
+      <button class="text-link small" data-goto="salary">詳細を見る ›</button>
+    </div>
+    <div class="summary-band-body">
+      <div class="summary-col">
+        <div class="summary-label">総指名数</div>
+        <div class="summary-value"><span id="hs-shimei">0</span><small>名</small></div>
+        <div class="summary-diff">先月比 <span id="hs-shimei-diff">±0</span></div>
+      </div>
+      <div class="summary-divider"></div>
+      <div class="summary-col">
+        <div class="summary-label">今月の収入</div>
+        <div class="summary-value summary-money" id="hs-income">¥0</div>
+        <div class="summary-diff">先月比 <span id="hs-income-diff">±0</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="recent-card">
+    <div class="recent-head">
+      <span>最近の日記</span>
+      <button class="text-link small" data-goto="history">すべて見る ›</button>
+    </div>
+    <div id="recent-list"></div>
+  </div>
+</div>
+
+<!-- ===== 日記を書く ===== -->
+<div id="view-write" class="view app-view hidden">
+  <header class="top-bar">
+    <button class="btn-back" data-goto="home">‹</button>
+    <span class="header-title">日記を書く</span>
+  </header>
+
+  <div class="tab-bar">
+    <button class="tab active" data-dtype="before">出勤前</button>
+    <button class="tab" data-dtype="thanks">お礼</button>
+    <button class="tab" data-dtype="after">退勤後</button>
+  </div>
+
+  <div class="form-card">
+    <label>日付</label>
+    <input type="date" id="w-date">
+
+    <!-- 出勤前 -->
+    <div id="form-before" class="dform">
+      <label>予約状況はある？</label>
+      <div class="pill-group" id="w-reserved">
+        <button class="pill" data-val="あり">あり</button>
+        <button class="pill" data-val="なし">なし</button>
+      </div>
+      <label>次の空いてる時間</label>
+      <input type="text" id="w-freetime" placeholder="例：18時から">
+      <label>何時まで出勤する？</label>
+      <input type="text" id="w-until" placeholder="例：ラストまで">
+    </div>
+
+    <!-- お礼 -->
+    <div id="form-thanks" class="dform hidden">
+      <label>初指名？本指名？</label>
+      <div class="pill-group" id="w-shimei">
+        <button class="pill" data-val="初指名">初指名</button>
+        <button class="pill" data-val="本指名">本指名</button>
+      </div>
+      <label>お客様の名前</label>
+      <input type="text" id="w-name" placeholder="例：たけしさん" list="customer-names">
+      <datalist id="customer-names"></datalist>
+      <label>コース</label>
+      <input type="text" id="w-course" placeholder="例：90分">
+      <label>特徴</label>
+      <input type="text" id="w-feature" placeholder="例：メガネ、優しい話し方">
+      <label>接客内容</label>
+      <textarea id="w-service" rows="2" placeholder="どんな接客をしたか"></textarea>
+      <label>話した内容</label>
+      <textarea id="w-talk" rows="2" placeholder="例：旅行の話、お仕事の話"></textarea>
+      <label>メモ</label>
+      <textarea id="w-memo" rows="2" placeholder="次回に向けてのメモなど"></textarea>
+    </div>
+
+    <!-- 退勤後 -->
+    <div id="form-after" class="dform hidden">
+      <label>初指名数</label>
+      <input type="number" id="w-first-count" min="0" placeholder="0">
+      <label>本指名数</label>
+      <input type="number" id="w-main-count" min="0" placeholder="0">
+      <label>次回の出勤日</label>
+      <input type="text" id="w-next" placeholder="例：7月8日(水) 19時〜">
+    </div>
+
+    <button id="btn-gen-prompt" class="btn-primary">Gemini用プロンプトを作る</button>
+  </div>
+
+  <!-- Gemini連携 -->
+  <div id="gemini-area" class="form-card hidden">
+    <h3 class="card-title">Geminiで文章を作る</h3>
+    <p class="hint">① プロンプトをコピー → ② Geminiを開いて貼り付け → ③ できた文章を下に貼って保存</p>
+    <textarea id="gemini-prompt" rows="7" readonly></textarea>
+    <div class="btn-row">
+      <button id="btn-copy-prompt" class="btn-outline">📋 コピー</button>
+      <a id="btn-open-gemini" href="https://gemini.google.com/app" target="_blank" class="btn-outline btn-link">🔗 Geminiを開く</a>
+    </div>
+    <button id="btn-gem-setting" class="text-link">⚙ 自分のGemのURLを設定</button>
+    <label>Geminiが作った文章を貼り付け</label>
+    <textarea id="gemini-result" rows="6" placeholder="ここにGeminiの文章を貼り付けてね（貼らなくても保存できます）"></textarea>
+    <button id="btn-save-diary" class="btn-primary">日記を保存する</button>
+  </div>
+</div>
+
+<!-- ===== 過去の日記 ===== -->
+<div id="view-history" class="view app-view hidden">
+  <header class="top-bar">
+    <button class="btn-back" data-goto="home">‹</button>
+    <span class="header-title">過去の日記</span>
+  </header>
+
+  <div class="tab-bar">
+    <button class="tab active" data-htab="calendar">カレンダー</button>
+    <button class="tab" data-htab="names">名前から</button>
+  </div>
+
+  <div id="htab-calendar">
+    <div class="cal-header">
+      <button id="cal-prev" class="btn-small">◀</button>
+      <span id="cal-title"></span>
+      <button id="cal-next" class="btn-small">▶</button>
+    </div>
+    <div class="cal-week">
+      <span>日</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span>土</span>
+    </div>
+    <div id="cal-grid" class="cal-grid"></div>
+    <div class="cal-legend">
+      <span><i class="dot dot-before"></i>出勤前</span>
+      <span><i class="dot dot-thanks"></i>お礼</span>
+      <span><i class="dot dot-after"></i>退勤後</span>
+    </div>
+    <div id="day-entries"></div>
+  </div>
+
+  <div id="htab-names" class="hidden">
+    <div id="name-list"></div>
+    <div id="name-entries"></div>
+  </div>
+</div>
+
+<!-- ===== 指名管理 ===== -->
+<div id="view-customers" class="view app-view hidden">
+  <header class="top-bar">
+    <button class="btn-back" data-goto="home">‹</button>
+    <span class="header-title">指名管理</span>
+  </header>
+  <div class="summary-card">
+    <div class="summary-title" id="cust-month-title">今月の指名数</div>
+    <div class="summary-nums">
+      <div class="summary-num"><span id="sum-first">0</span><small>初指名</small></div>
+      <div class="summary-num"><span id="sum-main">0</span><small>本指名</small></div>
+      <div class="summary-num"><span id="sum-total">0</span><small>合計</small></div>
+    </div>
+  </div>
+  <div id="customer-list"></div>
+</div>
+
+<!-- ===== 給料管理 ===== -->
+<div id="view-salary" class="view app-view hidden">
+  <header class="top-bar">
+    <button class="btn-back" data-goto="home">‹</button>
+    <span class="header-title">給料管理</span>
+  </header>
+  <div class="form-card">
+    <h3 class="card-title">今日のお給料を記録</h3>
+    <label>日付</label>
+    <input type="date" id="s-date">
+    <label>金額（円）</label>
+    <input type="number" id="s-amount" min="0" placeholder="例:25000">
+    <label>メモ</label>
+    <input type="text" id="s-memo" placeholder="例:指名バック込み">
+    <button id="btn-save-salary" class="btn-primary">記録する</button>
+  </div>
+  <div class="summary-card">
+    <div class="cal-header">
+      <button id="sal-prev" class="btn-small">◀</button>
+      <span id="sal-title"></span>
+      <button id="sal-next" class="btn-small">▶</button>
+    </div>
+    <div class="salary-total">合計 <span id="sal-total">¥0</span></div>
+    <div id="salary-list"></div>
+  </div>
+  <div class="summary-card">
+    <div class="summary-title">月別の推移（直近6ヶ月）</div>
+    <div id="salary-chart" class="chart"></div>
+  </div>
+</div>
+
+<!-- ===== 下部ナビ ===== -->
+<nav id="bottom-nav" class="bottom-nav hidden">
+  <button data-nav="home">
+    <svg class="nav-svg" viewBox="0 0 24 24" fill="none"><path d="M3.5 10.8 12 4l8.5 6.8V20a1 1 0 01-1 1h-5.2v-5.6H9.7V21H4.5a1 1 0 01-1-1z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+    <span class="nav-label">ホーム</span>
+  </button>
+  <button data-nav="history">
+    <svg class="nav-svg" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5" width="17" height="15.5" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 9.5h17" stroke="currentColor" stroke-width="1.7"/><path d="M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="m9.5 15 2 2 3.5-3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="nav-label">カレンダー</span>
+  </button>
+  <button data-nav="write" class="nav-fab-wrap">
+    <span class="nav-fab">＋</span>
+    <span class="nav-label">書く</span>
+  </button>
+  <button data-nav="customers">
+    <svg class="nav-svg" viewBox="0 0 24 24" fill="none"><path d="M12 20S4.8 15 3.2 10.2C2.2 7 4.1 4.2 7 4.2c2.1 0 3.6 1.3 5 3 1.4-1.7 2.9-3 5-3 2.9 0 4.8 2.8 3.8 6C19.2 15 12 20 12 20z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+    <span class="nav-label">指名管理</span>
+  </button>
+  <button id="nav-menu">
+    <svg class="nav-svg" viewBox="0 0 24 24" fill="none"><path d="M4 6.5h16M4 12h16M4 17.5h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    <span class="nav-label">メニュー</span>
+  </button>
+</nav>
+
+<!-- ===== メニューシート ===== -->
+<div id="menu-sheet" class="modal hidden" style="align-items:flex-end;padding:0">
+  <div class="sheet" style="width:100%">
+    <div class="sheet-handle"></div>
+    <button id="sheet-salary" class="sheet-item">💰 給料管理</button>
+    <button id="sheet-logout" class="sheet-item">ログアウト</button>
+    <button id="sheet-close" class="sheet-item sheet-cancel">閉じる</button>
+  </div>
+</div>
+
+<!-- ===== 日記詳細モーダル ===== -->
+<div id="modal" class="modal hidden">
+  <div class="modal-box">
+    <div class="modal-head">
+      <span id="modal-title"></span>
+      <button id="modal-close" class="btn-small">✕</button>
+    </div>
+    <div id="modal-body"></div>
+    <button id="modal-delete" class="btn-danger">🗑 この日記を削除</button>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
